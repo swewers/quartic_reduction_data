@@ -1,0 +1,51 @@
+{
+  "bucket_sizes": {
+    "0---0e": 2,
+    "0---0n": 6,
+    "0nnn": 3,
+    "1---0": 31,
+    "1ne": 8,
+    "1nn": 16,
+    "2e": 37,
+    "2m": 1,
+    "2n": 92,
+    "3": 264,
+    "BRAID": 1,
+    "CAVE": 4,
+    "hyperelliptic": 35
+  },
+  "coeff_bound": 10,
+  "final": true,
+  "found": 500,
+  "max_tries_factor": 50,
+  "n_samples_target": 500,
+  "n_terms": 8,
+  "out_path": "/home/stefan/code/data/p5/22-5-2026/data.jsonl",
+  "prime": 5,
+  "seed": 55496,
+  "status_counts": {
+    "fail": 0,
+    "hyperelliptic": 35,
+    "ok": 465,
+    "timeout": 0
+  },
+  "stored": 465,
+  "time_elapsed_sec": 943.4464311909978,
+  "time_total_sec": 939.535202721032,
+  "timeout": 120.0,
+  "tries": 701,
+  "type_counts": {
+    "0---0e": 2,
+    "0---0n": 6,
+    "0nnn": 3,
+    "1---0": 31,
+    "1ne": 8,
+    "1nn": 16,
+    "2e": 37,
+    "2m": 1,
+    "2n": 92,
+    "3": 264,
+    "BRAID": 1,
+    "CAVE": 4
+  }
+}

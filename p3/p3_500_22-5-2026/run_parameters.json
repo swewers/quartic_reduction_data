@@ -1,0 +1,16 @@
+{
+  "checkpoint_every": 25,
+  "coeff_bound": 10,
+  "kmax": 3,
+  "max_tries_factor": 50,
+  "n_samples": 500,
+  "n_terms": 8,
+  "out": "/home/stefan/code/data/p3/22-5-2026",
+  "prime": 3,
+  "quiet": false,
+  "rho": 0.0,
+  "seed": 55496,
+  "store_all": true,
+  "timeout": 120.0,
+  "timestamp_utc": "2026-05-22T16:22:06.521603+00:00"
+}
