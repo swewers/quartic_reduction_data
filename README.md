@@ -65,6 +65,59 @@ The script
 
 If the output directory does not exist, it is created automatically.
 
+## Reproducing §4.2
+
+The article uses SageMath 10.8, Python 3.12.3 and StabilityFunction commit
+`2841d56b5d8f71e076de5999d79db37f8e7272d0`. The commands below also pin MCLF
+1.0.6 to the revision tested with the accompanying Ciani notebook; the
+MCLF revision used for the historical runs was not recorded.
+
+Create a separate checkout and install it in your SageMath environment:
+
+```bash
+git clone https://github.com/swewers/StabilityFunction.git StabilityFunction-quartic-rerun
+cd StabilityFunction-quartic-rerun
+git checkout --detach 2841d56b5d8f71e076de5999d79db37f8e7272d0
+sage -pip install "git+https://github.com/MCLF/mclf.git@5020779ba50b30fd149e5f1594efac8eb3c95543"
+sage -pip install -e .
+```
+
+From that checkout, run the three computations with the archived parameters.
+The same seed selects the same 500 smooth quartics at each prime. Eight
+monomial positions are selected, with coefficients in `[-10,10]` (including
+zero), and no p-adic bias is applied.
+
+```bash
+quartic_run_dir=$(mktemp -d ../quartic-rerun-XXXXXX)
+for p in 2 3 5; do
+    sage -python scripts/random_quartic_reduction_experiments.py \
+        --n-samples 500 \
+        --prime "$p" \
+        --seed 55496 \
+        --n-terms 8 \
+        --coeff-bound 10 \
+        --rho 0.0 \
+        --kmax 3 \
+        --timeout 120 \
+        --max-tries-factor 50 \
+        --checkpoint-every 25 \
+        --store-all \
+        --out "$quartic_run_dir/p$p"
+done
+```
+
+This creates a fresh output directory next to the code checkout, with a
+subdirectory for each prime. Each contains `data.jsonl` (individual outcomes),
+`stats.json` (status and reduction-type counts) and `run_parameters.json`.
+The `--store-all` option includes hyperelliptic outcomes, failures and timeouts
+in the individual records. Use a fresh directory whenever rerunning: the
+script appends to `data.jsonl` but replaces the summary and parameter files.
+
+The original runs took approximately 75, 53 and 16 minutes for `p=2,3,5`,
+respectively. Timings and timeout counts can vary with the machine. To check
+the published tables from the historical archive, see [Reading the data](#reading-the-data)
+below, including the record ranges and missing individual outcomes.
+
 ---
 
 # Meaning of parameters
