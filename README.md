@@ -234,6 +234,27 @@ with `d = e f`.
 
 # Reading the data
 
+For the three runs used in §4.2 of the article, the status counts in Table 2
+are recorded in `stats.json`. The reduction-type counts in Table 3 can also
+be recovered from the successful records in the following blocks of
+`data.jsonl` (line numbers start at 1 and include both endpoints):
+
+| Run | Prime | Lines to use | Recorded outcomes |
+|-----|-------|--------------|-------------------|
+| A | 2 | 36–346 | 295 successes, 16 timeouts |
+| B | 3 | 440–939 | All 500 outcomes |
+| C | 5 | 1–465 | 465 successes |
+
+The preceding records in A and B are not used in the published tables; in B
+they duplicate the successful and timeout cases. In the older record format,
+successful records have a `reduction_type` field but no explicit `status`
+field.
+
+For A and C, the 189 and 35 hyperelliptic outcomes, respectively, are recorded
+only in `stats.json`, despite `store_all=true` in the archived parameters.
+Their individual records are absent, so these two counts cannot be
+independently recovered from `data.jsonl`.
+
 To inspect a run quickly, read `stats.json`.
 
 To process individual examples, read `data.jsonl` line by line.
